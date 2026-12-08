@@ -15,7 +15,7 @@ async def main():
     screen = pygame.display.set_mode((width,height))
     clock = pygame.time.Clock()
     try_again_screen = assets.load('try_again_screen', (width, height), (255, 255, 255))
-    try_again_button = assets.load('try_again_button', (200, 50), (255, 255, 255))
+    try_again_button = assets.load('try_again_button', (200, 50), (255, 0, 255))
     example = assets.load('example', (100, 100), (255, 25, 0)), (270, 130)
     def reset_game():
         return Effects(), Student(), "playing"
@@ -30,7 +30,7 @@ async def main():
                 exit()
 
             if game_state in ("fail", "pass") and event.type == pygame.MOUSEBUTTONDOWN:
-                if try_again_button.get_rect(center=(width//2, height//2)).collidepoint(event.pos):
+                if try_again_button.get_rect(topleft=(width//2 - 200, height//2 - 25)).collidepoint(event.pos):
                     effects, student, game_state = reset_game()
                     knob1.reset()
                     knob2.reset()
@@ -50,7 +50,7 @@ async def main():
         if game_state in ("fail", "pass"):
             screen.fill((0, 0, 0))
             screen.blit(try_again_screen, (0, 0))
-            screen.blit(try_again_button, (width//2 - 100, height//2 - 25))
+            screen.blit(try_again_button, (width//2 - 200, height//2 - 25))
         else:
             screen.fill((10,110,10))
             screen.blit(example[0], example[1])
