@@ -9,5 +9,5 @@ def load(name, size, color):
     except:
         img = pygame.Surface(size)
         img.fill(color)
-        #img = img.convert_alpha()
+        img = img.convert_alpha()
     return img

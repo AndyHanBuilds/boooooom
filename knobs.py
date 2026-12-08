@@ -14,13 +14,13 @@ class Knob:
         self.value = 0
         self.draw()
 
-    def handle_event(self, events):
-        for event in events:
-            if event.type == pygame.MOUSEBUTTONDOWN:
-                if self.rect.collidepoint(event.pos):
-                    self.value = (self.value + 1) % 12
-                    self.draw()
+    def handle_event(self, event):
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            if self.rect.collidepoint(event.pos):
+                self.value = (self.value + 1) % 12
+                self.draw()
 
     def draw(self):
-        rotated_image = pygame.transform.rotate(self.image, -self.value * 20)
-        self.surface.blit(rotated_image, self.rect)
+        rotated_image = pygame.transform.rotate(self.image, -self.value * 15)
+        rotated_rect = rotated_image.get_rect(center=self.rect.center)
+        self.surface.blit(rotated_image, rotated_rect)
