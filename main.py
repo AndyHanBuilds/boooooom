@@ -34,8 +34,7 @@ async def main():
     time_since_last_effect = 0
 
     while True:
-        t = clock.tick(60) / 1000  # Get the time in seconds since the last frame
-
+        t = clock.tick(60) / 1000  # Time since last frame (60 fps)
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
@@ -53,16 +52,23 @@ async def main():
                 knob2.handle_event(event)
                 knob3.handle_event(event)
                 
-                student.update(t)
-                current_action = student.get_action()
-                for knob in (knob1, knob2, knob3):
-                    kind = DISASTERS.get((knob.name, current_action))
-                    if kind and knob.value == 11:
-                        effects.trigger(kind, (student.rect.centerx, student.rect.centery - 50))
-                        game_state = "fail"
-                        if kind == "implode" or kind == "shatter":
-                            student.break_glass()
-                        break
+                # student.update(t)
+                # current_action = student.get_action()
+
+                #guilty till proven innocent 
+                game_state = "fail"
+                #temperature
+                if knob1.value == 11 and (knob1.name, current_action) in DISASTERS:
+                    pass
+                #pressure -> implosion
+                elif knob2.value == 11 and (knob2.name, current_action) in DISASTERS:
+                    student.break_glass()
+
+                #gravity -> shatter
+                elif knob3.value == 11 and (knob3.name, current_action) in DISASTERS:
+                    student.break_glass()
+                else:
+                    game_state = "playing"
 
         if game_state in ("fail", "pass"):
             screen.fill((0, 0, 0))
@@ -76,7 +82,7 @@ async def main():
             knob2.draw()
             knob3.draw()
             effects.draw(screen)
-            student.draw(screen)
+            # student.draw(screen)
             time_since_last_effect = effects.update(time_since_last_effect)
             time_since_last_effect += 1
             effects.finished()
