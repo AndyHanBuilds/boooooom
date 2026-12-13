@@ -24,7 +24,7 @@ async def main():
         return Effects(), Student(), "playing"
     
     effects, student, game_state = reset_game()
-    knob1, knob2, knob3 = Knob('Temp', (50, 50), (255, 0, 0), (180, 275), screen), Knob('Pressure', (50, 50), (0, 255, 0), (315, 275), screen), Knob('Gravity', (50, 50), (0, 0, 255), (450, 275), screen)
+    knob1, knob2, knob3 = Knob('Temp', (50, 50), (255, 0, 0), (180, 275), screen), Knob('Pressure', (50, 50), (0, 255, 0), (315, 275), screen), Knob('Gravity', (50, 50), (0, 140, 255), (450, 275), screen)
     time_since_last_effect = 0
 
     knob_labels = [("Temp", knob1, (180, 275)),

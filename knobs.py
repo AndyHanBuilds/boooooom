@@ -21,6 +21,6 @@ class Knob:
                 self.draw()
 
     def draw(self):
-        rotated_image = pygame.transform.rotate(self.image, -self.value * 15)
+        rotated_image = pygame.transform.rotate(self.image, -180 -self.value * 30)
         rotated_rect = rotated_image.get_rect(center=self.rect.center)
         self.surface.blit(rotated_image, rotated_rect)
