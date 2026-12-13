@@ -6,7 +6,7 @@ import random
 class Effects:
     def __init__(self):
         self.shard_image = assets.load("shard", (8, 8), (150, 150, 150))
-        self.fire_images = [assets.load("fire_1", (32, 32), (255, 0, 0)), assets.load("fire_2", (32, 32), (200, 0, 0)), assets.load("fire_3", (32, 32), (150, 0, 0))]
+        self.fire_images = [assets.load("fire_1", (64, 64), (255, 0, 0)), assets.load("fire_2", (64, 64), (200, 0, 0)), assets.load("fire_3", (64, 64), (150, 0, 0))]
         self.shards_distance = 0
         self.fire_time = 0
         self.state = None
