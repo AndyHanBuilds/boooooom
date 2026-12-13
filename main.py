@@ -14,10 +14,18 @@ async def main():
     pygame.init()
     screen = pygame.display.set_mode((width,height))
     clock = pygame.time.Clock()
-    try_again_screen = assets.load('try_again_screen', (width, height), (255, 255, 255))
-    try_again_button = assets.load('try_again_button', (200, 50), (255, 0, 255))
+    try_again_screen = assets.load('background', (width, height), (100, 100, 100))
+    try_again_button = assets.load('try_again', (200, 180), (255, 0, 255))
     background = assets.load('background', (width, height), (255, 255, 255)), (0, 0)
     bench = assets.load('bench', (640, 380), (255, 255, 255)), (0, -13)
+
+    # knob + student action combo to disaster mapping
+    DISASTERS = {
+        ("Temp", "fire"): "fire",
+        ("Pressure", "seal"): "implode",
+        ("Gravity", "pour"): "shatter"
+    }
+
     def reset_game():
         return Effects(), Student(), "playing"
     
@@ -26,6 +34,8 @@ async def main():
     time_since_last_effect = 0
 
     while True:
+        t = clock.tick(60) / 1000  # Get the time in seconds since the last frame
+
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
@@ -42,11 +52,22 @@ async def main():
                 knob1.handle_event(event)
                 knob2.handle_event(event)
                 knob3.handle_event(event)
+                
+                student.update(t)
+                current_action = student.get_action()
+                for knob in (knob1, knob2, knob3):
+                    kind = DISASTERS.get((knob.name, current_action))
+                    if kind and knob.value == 11:
+                        effects.trigger(kind, (student.rect.centerx, student.rect.centery - 50))
+                        game_state = "fail"
+                        if kind == "implode" or kind == "shatter":
+                            student.break_glass()
+                        break
 
         if game_state in ("fail", "pass"):
             screen.fill((0, 0, 0))
             screen.blit(try_again_screen, (0, 0))
-            screen.blit(try_again_button, (width//2 - 200, height//2 - 25))
+            screen.blit(try_again_button, (width//2 - 100, height//2 - 125))
         else:
             screen.fill((10,110,10))
             screen.blit(background[0], background[1])
@@ -55,6 +76,7 @@ async def main():
             knob2.draw()
             knob3.draw()
             effects.draw(screen)
+            student.draw(screen)
             time_since_last_effect = effects.update(time_since_last_effect)
             time_since_last_effect += 1
             effects.finished()
